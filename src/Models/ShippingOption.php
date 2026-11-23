@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Mitrik\Shipping\ServiceProviders\ServiceProviderService\ServiceProviderService;
 use Mitrik\Shipping\Traits\UsesShippingTablePrefix;
 use Mitrik\Shipping\Traits\UUID;
 
@@ -80,5 +81,13 @@ class ShippingOption extends Model
     public function shippingService(): BelongsTo
     {
         return $this->belongsTo(ShippingService::class);
+    }
+
+    public function serviceProviderService(): ServiceProviderService
+    {
+        return new ServiceProviderService(
+            $this->code,
+            $this->name
+        );
     }
 }
